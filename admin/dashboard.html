@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | PixelMotion</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+  
+  <div class="ambient-glow top-10 right-10 opacity-30"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 py-4 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Logo link -->
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-slate-950 rounded-[9px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-display font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">PixelMotion</span>
+          <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 font-mono">Admin</span>
+        </a>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-400">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Session: <span class="text-white font-bold" id="admin-username-display">admin</span>
+          </div>
+
+          <button class="theme-toggle-btn p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/5 transition cursor-pointer">
+            <i data-lucide="moon" class="theme-moon w-4.5 h-4.5"></i>
+            <i data-lucide="sun" class="theme-sun w-4.5 h-4.5 hidden"></i>
+          </button>
+
+          <button id="admin-logout-btn" class="px-3.5 py-1.5 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white text-xs font-bold rounded-lg border border-red-500/10 hover:border-red-600 transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD CONTENT -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full animate-fade-in" id="admin-dashboard">
+    
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="font-display text-3xl font-bold text-white tracking-tight">Content Dashboard</h1>
+        <p class="text-xs text-slate-400">
+          Manage stock items catalog, monitor performance statistics, or create categories.
+        </p>
+      </div>
+
+      <!-- Settings / Add video operations row -->
+      <div class="flex items-center gap-2.5">
+        <a 
+          href="/admin/settings.html" 
+          class="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5"
+        >
+          <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i> Settings
+        </a>
+        <a 
+          href="/admin/add-video.html" 
+          class="px-4.5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/15"
+        >
+          <i data-lucide="plus" class="w-4.5 h-4.5"></i> Publish Video Loop
+        </a>
+      </div>
+    </div>
+
+    <!-- METRICS STATS CARDS -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10">
+      
+      <!-- Card 1 -->
+      <div class="stat-card bg-slate-900/30 border border-white/5 p-5 rounded-2xl backdrop-blur-md space-y-2">
+        <div class="flex justify-between items-center text-slate-400">
+          <span class="text-xs font-bold uppercase tracking-wider">Total Video Loops</span>
+          <i data-lucide="video" class="w-5 h-5 text-indigo-400"></i>
+        </div>
+        <div class="text-3xl font-bold text-white tracking-tight" id="stat-total-videos">0</div>
+        <p class="text-[10px] text-slate-500 font-medium">All active YouTube embeds</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stat-card bg-slate-900/30 border border-white/5 p-5 rounded-2xl backdrop-blur-md space-y-2">
+        <div class="flex justify-between items-center text-slate-400">
+          <span class="text-xs font-bold uppercase tracking-wider">Aggregate Views</span>
+          <i data-lucide="eye" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <div class="text-3xl font-bold text-white tracking-tight" id="stat-total-views">0</div>
+        <p class="text-[10px] text-slate-500 font-medium">Across active catalog</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stat-card bg-slate-900/30 border border-white/5 p-5 rounded-2xl backdrop-blur-md space-y-2">
+        <div class="flex justify-between items-center text-slate-400">
+          <span class="text-xs font-bold uppercase tracking-wider">Total Likes Given</span>
+          <i data-lucide="heart" class="w-5 h-5 text-rose-400"></i>
+        </div>
+        <div class="text-3xl font-bold text-white tracking-tight" id="stat-total-likes">0</div>
+        <p class="text-[10px] text-slate-500 font-medium">Simulated LocalStorage + JSON</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="stat-card bg-slate-900/30 border border-white/5 p-5 rounded-2xl backdrop-blur-md space-y-2">
+        <div class="flex justify-between items-center text-slate-400">
+          <span class="text-xs font-bold uppercase tracking-wider">Categories list</span>
+          <i data-lucide="layers" class="w-5 h-5 text-pink-400"></i>
+        </div>
+        <div class="text-3xl font-bold text-white tracking-tight" id="stat-total-categories">0</div>
+        <p class="text-[10px] text-slate-500 font-medium">Available search dimensions</p>
+      </div>
+
+    </section>
+
+    <!-- CONTENT DATA SECTION (TABLE LIST) -->
+    <section class="bg-slate-900/30 border border-white/5 rounded-2xl overflow-hidden backdrop-blur-md shadow-xl">
+      <!-- Table Filter Header -->
+      <div class="p-5 border-b border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/10">
+        <h3 class="font-display font-bold text-base text-white">Active Video Loops Listing</h3>
+        
+        <!-- Search bar within table -->
+        <div class="relative w-full sm:max-w-xs">
+          <div class="absolute inset-y-0 left-3 flex items-center text-slate-500">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </div>
+          <input 
+            type="text" 
+            id="table-search-input"
+            placeholder="Search catalog titles or category..." 
+            class="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus-glow transition font-medium"
+          />
+        </div>
+      </div>
+
+      <!-- Responsive table container -->
+      <div class="overflow-x-auto table-container">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-950/30 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-white/5">
+              <th class="px-6 py-4.5">Video / Channel Details</th>
+              <th class="px-6 py-4.5">Category Tag</th>
+              <th class="px-6 py-4.5">Duration</th>
+              <th class="px-6 py-4.5">Statistics</th>
+              <th class="px-6 py-4.5 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-videos-tbody" class="divide-y divide-white/5">
+            <!-- Table row skeletons -->
+            <tr>
+              <td colspan="5" class="px-6 py-8 text-center text-slate-500 text-xs font-mono">
+                Loading videos list database...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 bg-slate-950/40 backdrop-blur-md py-6 text-slate-500 text-xs text-center mt-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>&copy; 2026 PixelMotion Control Center. Protected under local administrator keys.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

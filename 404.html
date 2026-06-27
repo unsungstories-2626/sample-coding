@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | PixelMotion</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center antialiased relative px-4 text-center">
+  
+  <div class="ambient-glow opacity-30"></div>
+
+  <div class="max-w-md bg-slate-900/30 border border-white/5 rounded-2xl p-8 md:p-10 space-y-6 backdrop-blur-md animate-fade-in">
+    <!-- Animated icon -->
+    <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-indigo-400 text-3xl mx-auto animate-bounce">
+      🛸
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="font-display text-5xl font-bold text-white tracking-tight">404</h1>
+      <h2 class="font-display text-xl font-bold text-slate-300">Lost in the Clouds</h2>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        The stock video loop or admin setting you were searching for has either drifted away or is currently being re-rendered.
+      </p>
+    </div>
+
+    <a 
+      href="/" 
+      class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition shadow-lg shadow-indigo-600/15"
+    >
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Safety
+    </a>
+  </div>
+
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | PixelMotion</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-[#050505] text-[#f5f5f7] min-h-screen flex flex-col antialiased">
+  
+  <div class="ambient-glow top-1/4 right-10 opacity-30"></div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-40 py-5 bg-[#050505]/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5.5 h-5.5 text-white transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">Pixel<span class="text-blue-500">Motion</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+          <a href="/about.html" class="hover:text-white transition">About</a>
+          <a href="/contact.html" class="text-white">Contact</a>
+          <a href="/admin/dashboard.html" class="px-4 py-1.5 bg-white/5 hover:bg-white text-white hover:text-black rounded-full border border-white/10 hover:border-white transition-all flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4"></i> Admin Portal
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle-btn p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition flex items-center justify-center cursor-pointer">
+            <i data-lucide="moon" class="theme-moon w-5 h-5"></i>
+            <i data-lucide="sun" class="theme-sun w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTACT CARD -->
+  <main class="flex-grow pt-32 pb-16 max-w-lg mx-auto px-4 w-full">
+    <div class="bg-white/5 border border-white/5 rounded-2xl p-6 md:p-8 space-y-6 backdrop-blur-md animate-fade-in relative">
+      
+      <div class="space-y-2 text-center">
+        <h1 class="font-display text-3xl font-bold text-white">Get In Touch</h1>
+        <p class="text-xs text-white/50">
+          Have high-resolution loops to submit, licensing queries, or technical bugs? Fill in the form and we'll reply within 24 hours.
+        </p>
+      </div>
+
+      <form id="contact-form" class="space-y-4">
+        <!-- Name -->
+        <div class="space-y-1.5">
+          <label for="contact-name" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Your Name</label>
+          <input 
+            type="text" 
+            id="contact-name" 
+            required
+            placeholder="John Doe" 
+            class="w-full bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white focus-glow placeholder-white/20 transition"
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-1.5">
+          <label for="contact-email" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Email Address</label>
+          <input 
+            type="email" 
+            id="contact-email" 
+            required
+            placeholder="john@example.com" 
+            class="w-full bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white focus-glow placeholder-white/20 transition"
+          />
+        </div>
+
+        <!-- Subject -->
+        <div class="space-y-1.5">
+          <label for="contact-subject" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Subject</label>
+          <input 
+            type="text" 
+            id="contact-subject" 
+            required
+            placeholder="Licensing, Footage upload, Partnership..." 
+            class="w-full bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white focus-glow placeholder-white/20 transition"
+          />
+        </div>
+
+        <!-- Message -->
+        <div class="space-y-1.5">
+          <label for="contact-message" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Message Details</label>
+          <textarea 
+            id="contact-message" 
+            rows="4"
+            required
+            placeholder="Write your details here..." 
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-xs text-white focus-glow placeholder-white/20 transition resize-none"
+          ></textarea>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full transition shadow-lg shadow-blue-500/15 cursor-pointer flex items-center justify-center gap-2"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i> Send Message
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-black/40 backdrop-blur-md py-8 text-slate-500 text-xs text-center mt-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>&copy; 2026 PixelMotion. Connection completed.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  
+  <script type="module">
+    import { showNotification } from './js/utils.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('contact-name').value;
+        showNotification(`Thank you, ${name}! Your message was successfully sent.`);
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

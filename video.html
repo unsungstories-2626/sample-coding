@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Details | PixelMotion</title>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/video.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-[#050505] text-[#f5f5f7] min-h-screen flex flex-col antialiased">
+  
+  <div class="ambient-glow top-10 right-10 opacity-30"></div>
+  <div class="ambient-glow bottom-20 left-10 opacity-15"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-40 py-5 bg-[#050505]/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5.5 h-5.5 text-white transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">Pixel<span class="text-blue-500">Motion</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+          <a href="/about.html" class="hover:text-white transition">About</a>
+          <a href="/contact.html" class="hover:text-white transition">Contact</a>
+          <a href="/admin/dashboard.html" class="px-4 py-1.5 bg-white/5 hover:bg-white text-white hover:text-black rounded-full border border-white/10 hover:border-white transition-all flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4"></i> Admin Portal
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle-btn p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition flex items-center justify-center cursor-pointer">
+            <i data-lucide="moon" class="theme-moon w-5 h-5"></i>
+            <i data-lucide="sun" class="theme-sun w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIDEO WRAPPER -->
+  <main class="flex-grow pt-28 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    
+    <!-- Back Button -->
+    <div class="mb-6">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white transition group">
+        <i data-lucide="arrow-left" class="w-4.5 h-4.5 transform group-hover:-translate-x-1 transition-transform"></i> Back to Explorer
+      </a>
+    </div>
+
+    <!-- Dual Column Layout: Video Player + Related Column -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
+      
+      <!-- LEFT COLUMN: PLAYER & METADATA -->
+      <div class="lg:col-span-2 space-y-6">
+        
+        <!-- Interactive Embed Player Container -->
+        <div id="large-video-player-container" class="player-glow-wrap rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Skeleton Loading during setup -->
+          <div class="w-full aspect-video bg-slate-900/40 animate-pulse flex items-center justify-center">
+            <div class="text-center space-y-2">
+              <i data-lucide="video" class="w-10 h-10 text-slate-600 animate-bounce mx-auto"></i>
+              <p class="text-sm font-mono text-slate-500">Loading High-Definition Stream...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Description and Interaction Controls -->
+        <div class="bg-white/5 border border-white/5 rounded-2xl p-6 md:p-8 space-y-6 backdrop-blur-md">
+          
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-white/5 pb-6">
+            <div class="space-y-2.5">
+              <!-- Category tags & Publish Date row -->
+              <div class="flex items-center gap-3 text-xs font-semibold tracking-wider uppercase text-blue-400">
+                <span class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/10" id="video-detail-category">Category</span>
+                <span class="font-mono text-slate-500" id="video-detail-date">Date</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white leading-tight" id="video-detail-title">
+                Loading title...
+              </h1>
+              <!-- Views, Likes Counters -->
+              <div class="flex items-center gap-5 text-xs text-slate-400 font-mono">
+                <span class="flex items-center gap-1.5"><i data-lucide="eye" class="w-4 h-4"></i> <span id="video-detail-views">0</span> views</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> <span id="video-detail-likes">0</span> likes</span>
+              </div>
+            </div>
+
+            <!-- Header buttons: Like, Share, YouTube Redirect -->
+            <div class="flex items-center gap-2.5 pt-2 md:pt-0">
+              <!-- Like button -->
+              <button 
+                id="video-like-btn"
+                class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white text-white hover:text-black font-semibold text-xs rounded-full border border-white/10 transition-all cursor-pointer"
+              >
+                <i data-lucide="heart" class="w-4 h-4"></i> Like
+              </button>
+              
+              <!-- Share button -->
+              <button 
+                id="video-share-btn"
+                class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white text-white hover:text-black font-semibold text-xs rounded-full border border-white/10 transition-all cursor-pointer"
+              >
+                <i data-lucide="share-2" class="w-4 h-4"></i> Share
+              </button>
+
+              <!-- Open YouTube Direct button -->
+              <a 
+                id="video-youtube-btn"
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-500 text-white transition-all cursor-pointer font-semibold text-xs rounded-full shadow-lg shadow-red-600/15"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.508a3.003 3.003 0 0 0-2.11 2.11c-.51 1.871-.51 5.787-.51 5.787s0 3.916.51 5.787a3.003 3.003 0 0 0 2.11 2.11c1.871.51 9.387.51 9.387.51s7.516 0 9.387-.51a3.003 3.003 0 0 0 2.11-2.11c.51-1.871.51-5.787.51-5.787s0-3.916-.51-5.787zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                Watch on YouTube
+              </a>
+            </div>
+          </div>
+
+          <!-- Description Block -->
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-sm text-white uppercase tracking-wider text-slate-300">About Video</h3>
+            <p class="text-sm text-slate-400 leading-relaxed max-w-none" id="video-detail-description">
+              Loading description...
+            </p>
+          </div>
+
+          <!-- Tags List -->
+          <div class="space-y-3 pt-4 border-t border-white/5">
+            <h3 class="font-display font-bold text-sm text-white uppercase tracking-wider text-slate-300">Search tags</h3>
+            <div class="flex flex-wrap gap-2" id="video-detail-tags">
+              <!-- Dynamic tag bubbles -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: RELATED VIDEOS PANEL -->
+      <div class="space-y-6">
+        <div class="bg-slate-900/20 border border-white/5 rounded-2xl p-6 backdrop-blur-md">
+          <h2 class="font-display font-bold text-lg text-white mb-6 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i> Related Video Loops
+          </h2>
+          
+          <!-- Related Grid list -->
+          <div class="space-y-5" id="related-videos-container">
+            <!-- Dynamic related cards loaded here -->
+            <div class="animate-pulse space-y-4">
+              <div class="flex gap-3">
+                <div class="w-24 aspect-video bg-white/5 rounded-lg shrink-0"></div>
+                <div class="space-y-2 flex-grow">
+                  <div class="h-4 bg-white/5 rounded w-3/4"></div>
+                  <div class="h-3 bg-white/5 rounded w-1/2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- SHARE DIALOG POPUP (GLASSMORPHISM) -->
+  <div id="share-overlay-modal" class="share-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="w-full max-w-md bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-2xl relative animate-fade-in">
+      <button id="close-share-modal-btn" class="absolute top-4 right-4 p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer">
+        <i data-lucide="x" class="w-4.5 h-4.5"></i>
+      </button>
+
+      <h3 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+        <i data-lucide="share-2" class="w-5 h-5 text-indigo-400"></i> Share this video loop
+      </h3>
+      <p class="text-xs text-slate-400 mb-5">
+        Copy the shareable URL and embed codes to embed this free loop into your web projects or slides.
+      </p>
+
+      <div class="space-y-4">
+        <!-- Direct URL share -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Shareable Link</label>
+          <div class="flex gap-2">
+            <input 
+              type="text" 
+              id="share-link-input" 
+              readonly 
+              class="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none"
+            />
+            <button id="copy-share-btn" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition shrink-0 cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- HTML Embed code -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">HTML Embed Code</label>
+          <div class="flex gap-2">
+            <input 
+              type="text" 
+              id="embed-link-input" 
+              readonly 
+              class="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none"
+            />
+            <button id="copy-embed-btn" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition shrink-0 cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="mt-auto border-t border-white/10 bg-black/40 backdrop-blur-md py-12 text-slate-500 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+      <p class="text-xs">&copy; <span id="copyright-year">2026</span> PixelMotion-Stock-Videos. Share loops freely.</p>
+    </div>
+  </footer>
+
+  <!-- Script Modules -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  
+  <!-- Video Page Controller Implementation -->
+  <script type="module">
+    import { getVideos, showNotification } from './js/utils.js';
+    import { renderLargePlayer } from './js/player.js';
+    import { handleLikeToggle, updateLikeUI } from './js/likes.js';
+    import { getRelatedVideos } from './js/data.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Parse video ID from URL
+      const params = new URLSearchParams(window.location.search);
+      const videoId = params.get('id');
+
+      if (!videoId) {
+        window.location.href = '/';
+        return;
+      }
+
+      // 2. Fetch dataset
+      const videos = await getVideos();
+      const currentVideo = videos.find(v => v.id === videoId);
+
+      if (!currentVideo) {
+        window.location.href = '/404.html';
+        return;
+      }
+
+      // Increment views count by 1 (simulated increase per page visit)
+      currentVideo.views = (currentVideo.views || 0) + 1;
+      const originalDB = await getVideos();
+      const dbIndex = originalDB.findIndex(v => v.id === videoId);
+      if (dbIndex !== -1) {
+        originalDB[dbIndex].views = currentVideo.views;
+        localStorage.setItem('pixelmotion_videos_db', JSON.stringify(originalDB));
+      }
+
+      // 3. Render Large YouTube Player
+      renderLargePlayer('large-video-player-container', currentVideo.youtubeId, () => {
+        console.log('Main YouTube player ready');
+      });
+
+      // 4. Update detail fields
+      document.title = `${currentVideo.title} | Free Stock Video | PixelMotion`;
+      document.getElementById('video-detail-title').textContent = currentVideo.title;
+      document.getElementById('video-detail-category').textContent = currentVideo.category;
+      document.getElementById('video-detail-date').textContent = currentVideo.date;
+      document.getElementById('video-detail-views').textContent = currentVideo.views.toLocaleString();
+      document.getElementById('video-detail-likes').textContent = currentVideo.likes.toLocaleString();
+      document.getElementById('video-detail-description').textContent = currentVideo.description;
+
+      // Update watch on youtube button link
+      const ytBtn = document.getElementById('video-youtube-btn');
+      ytBtn.href = `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`;
+
+      // 5. Render search tags
+      const tagsContainer = document.getElementById('video-detail-tags');
+      tagsContainer.innerHTML = '';
+      currentVideo.tags.forEach(tag => {
+        const bubble = document.createElement('a');
+        bubble.href = `/?search=${encodeURIComponent(tag)}`;
+        bubble.className = 'meta-tag capitalize';
+        bubble.innerHTML = `<i data-lucide="tag" class="w-3.5 h-3.5 text-slate-500"></i> ${tag}`;
+        tagsContainer.appendChild(bubble);
+      });
+
+      // 6. Setup Like Interactions
+      const likeBtn = document.getElementById('video-like-btn');
+      const likesCountEl = document.getElementById('video-detail-likes');
+      
+      likeBtn.addEventListener('click', async () => {
+        await handleLikeToggle(currentVideo.id, likeBtn, likesCountEl);
+      });
+      // Sync like visual state
+      updateLikeUI(currentVideo.id, likeBtn);
+
+      // 7. Setup Share Dialog Modal
+      const shareBtn = document.getElementById('video-share-btn');
+      const shareModal = document.getElementById('share-overlay-modal');
+      const closeShareBtn = document.getElementById('close-share-modal-btn');
+      const shareLinkInput = document.getElementById('share-link-input');
+      const embedLinkInput = document.getElementById('embed-link-input');
+
+      const copyShareBtn = document.getElementById('copy-share-btn');
+      const copyEmbedBtn = document.getElementById('copy-embed-btn');
+
+      const shareUrl = window.location.href;
+      const embedCode = `<iframe width="560" height="315" src="https://www.youtube.com/embed/${currentVideo.youtubeId}" frameborder="0" allowfullscreen></iframe>`;
+
+      shareLinkInput.value = shareUrl;
+      embedLinkInput.value = embedCode;
+
+      shareBtn.addEventListener('click', () => {
+        shareModal.classList.add('active');
+      });
+
+      closeShareBtn.addEventListener('click', () => {
+        shareModal.classList.remove('active');
+      });
+
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) {
+          shareModal.classList.remove('active');
+        }
+      });
+
+      copyShareBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showNotification('Share link copied to clipboard!');
+        });
+      });
+
+      copyEmbedBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(embedCode).then(() => {
+          showNotification('HTML Embed code copied!');
+        });
+      });
+
+      // 8. Load Related Video list
+      const related = getRelatedVideos(videos, currentVideo, 4);
+      const relatedContainer = document.getElementById('related-videos-container');
+      
+      relatedContainer.innerHTML = '';
+      if (related.length === 0) {
+        relatedContainer.innerHTML = `
+          <p class="text-xs text-slate-500 text-center py-4">No matching related videos.</p>
+        `;
+      } else {
+        related.forEach(vid => {
+          const card = document.createElement('a');
+          card.href = `/video.html?id=${vid.id}`;
+          card.className = 'related-card flex gap-4 p-2.5 rounded-xl border border-white/0 hover:border-white/5 hover:bg-white/[0.02] transition-all duration-300';
+          card.innerHTML = `
+            <div class="w-24 aspect-video rounded-lg overflow-hidden border border-white/10 bg-black/40 shrink-0 relative">
+              <img src="${vid.thumbnail}" class="w-full h-full object-cover" referrerPolicy="no-referrer" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${vid.youtubeId}/hqdefault.jpg';" />
+              <div class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/65 text-[8px] font-mono font-semibold text-white">
+                ${vid.duration}
+              </div>
+            </div>
+            <div class="flex flex-col justify-center min-w-0">
+              <span class="text-indigo-400 text-[10px] font-bold uppercase tracking-wider">${vid.category}</span>
+              <h4 class="text-sm font-semibold text-white truncate leading-tight mt-0.5 pr-2" title="${vid.title}">${vid.title}</h4>
+              <span class="text-[10px] text-slate-500 mt-1 font-mono">${vid.views.toLocaleString()} views</span>
+            </div>
+          `;
+          relatedContainer.appendChild(card);
+        });
+      }
+
+      // Recreate Icons
+      setTimeout(() => lucide.createIcons(), 50);
+    });
+  </script>
+</body>
+</html>

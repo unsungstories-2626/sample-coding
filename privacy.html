@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | PixelMotion</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+  
+  <div class="ambient-glow top-10 left-10 opacity-30"></div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-40 py-5 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5.5 h-5.5 text-white transform -rotate-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">PixelMotion</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+          <a href="/about.html" class="hover:text-white transition">About</a>
+          <a href="/contact.html" class="hover:text-white transition">Contact</a>
+          <a href="/admin/dashboard.html" class="px-3.5 py-1.5 bg-indigo-500/10 hover:bg-indigo-500 hover:text-white text-indigo-400 rounded-lg border border-indigo-500/10 transition-all flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4"></i> Admin Portal
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button class="theme-toggle-btn p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/5 transition flex items-center justify-center cursor-pointer">
+            <i data-lucide="moon" class="theme-moon w-5 h-5"></i>
+            <i data-lucide="sun" class="theme-sun w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="flex-grow pt-32 pb-16 max-w-3xl mx-auto px-4">
+    <div class="bg-slate-900/25 border border-white/5 rounded-2xl p-6 md:p-10 space-y-6 backdrop-blur-md animate-fade-in">
+      <h1 class="font-display text-3xl font-bold text-white">Privacy Policy</h1>
+      <p class="text-xs text-slate-500 font-mono">Last modified: June 26, 2026</p>
+
+      <div class="space-y-6 text-sm text-slate-400 leading-relaxed">
+        <section class="space-y-2">
+          <h3 class="font-display text-lg font-bold text-white">1. Data Collected Locally</h3>
+          <p>
+            PixelMotion does not collect, index, or store personal identifier records on any remote centralized database server. All dynamic state metrics (including liked videos listings, visual theme preferences, and admin session credentials) operate entirely within your local browser's <strong>LocalStorage container</strong>. None of this data is ever transmitted back to us.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="font-display text-lg font-bold text-white">2. YouTube Embed Player & Cookie Usage</h3>
+          <p>
+            This application utilizes standard YouTube Embed elements to play high-definition video loops. When clicking to watch, YouTube may store cookies or load tracking pixels. These integrations operate directly under Google/YouTube privacy rules. We recommend checking YouTube's privacy center for guidelines on cookie controls.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="font-display text-lg font-bold text-white">3. Third Party Links</h3>
+          <p>
+            Our catalog features direct redirection anchors to original YouTube videos. We have no responsibility for content policies or code rules deployed on external platforms.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 bg-slate-950/40 backdrop-blur-md py-8 text-slate-500 text-xs text-center">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>&copy; 2026 PixelMotion. Local storage constraints respected.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

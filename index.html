@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelMotion | Free Stock Video Library</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover thousands of stunning, high-quality, free stock videos and drone footage shared by creators worldwide. Safe for commercial and personal use." />
+  <meta name="keywords" content="stock video, free footage, 4k video, drone footage, nature videos, looping backgrounds, pixelmotion, royalty free video" />
+  <meta name="author" content="PixelMotion" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PixelMotion | Free Stock Video Library" />
+  <meta property="og:description" content="Stunning, high-quality free stock videos and loops for your projects. Fully responsive with silent autoplay previews." />
+  <meta property="og:image" content="https://picsum.photos/seed/pixelmotion/1200/630" />
+  <meta property="og:url" content="https://pixelmotion-stock-videos.github.io" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PixelMotion | Free Stock Video Library" />
+  <meta name="twitter:description" content="Stunning, high-quality free stock videos and loops for your projects. Fully responsive with silent autoplay previews." />
+  <meta name="twitter:image" content="https://picsum.photos/seed/pixelmotion/1200/630" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="bg-[#050505] text-[#f5f5f7] min-h-screen flex flex-col antialiased">
+  
+  <!-- Ambient background glow layers -->
+  <div class="ambient-glow top-10 left-10 opacity-30"></div>
+  <div class="ambient-glow top-[60vh] right-10 opacity-20"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-40 py-5 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-md shadow-indigo-500/15 group-hover:scale-105 transition-transform duration-300">
+            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-5.5 h-5.5 text-white transform -rotate-6 group-hover:rotate-6 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">Pixel<span class="text-blue-500">Motion</span></span>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+          <a href="/about.html" class="hover:text-white transition">About</a>
+          <a href="/contact.html" class="hover:text-white transition">Contact</a>
+          <a href="/admin/dashboard.html" class="px-4 py-1.5 bg-white/5 hover:bg-white text-white hover:text-black rounded-full border border-white/10 hover:border-white transition-all flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4"></i> Admin Portal
+          </a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Dark Mode Toggle Button -->
+          <button class="theme-toggle-btn p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition flex items-center justify-center cursor-pointer" aria-label="Toggle Theme">
+            <i data-lucide="moon" class="theme-moon w-5 h-5"></i>
+            <i data-lucide="sun" class="theme-sun w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-24" id="pm-home-page">
+    
+    <!-- HERO BANNER SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center relative">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1] animate-slide-up">
+          Discover Stunning <br/>
+          <span class="bg-gradient-to-r from-blue-500 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Free Stock Videos</span>
+        </h1>
+        <p class="text-base sm:text-lg text-white/50 max-w-xl mx-auto leading-relaxed animate-slide-up delay-100">
+          High-resolution footage and creative background loops uploaded by creators. Fully responsive previews on hover.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto relative animate-slide-up delay-200 mt-8">
+          <div class="relative flex items-center">
+            <div class="absolute left-4.5 text-slate-500">
+              <i data-lucide="search" class="w-5.5 h-5.5"></i>
+            </div>
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="Search title, tags, or categories (e.g., Beach, Rain, Drone)..." 
+              class="w-full pl-13 pr-14 py-4.5 rounded-full bg-white/5 border border-white/10 focus-glow text-white text-base placeholder-white/30 shadow-xl backdrop-blur-md transition-all font-medium"
+            />
+            <!-- Clear search button -->
+            <button 
+              id="clear-search-btn"
+              class="absolute right-4 p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition hidden cursor-pointer"
+              aria-label="Clear Search"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL CATEGORIES SLIDER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 relative overflow-hidden">
+      <div class="relative flex items-center">
+        <!-- Horizontal List Container -->
+        <div class="categories-slider-wrap hide-scrollbar flex items-center gap-3 overflow-x-auto w-full pb-3 scroll-smooth" id="categories-slider">
+          <!-- Dynamic Pills will render here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN VIDEOS GRID SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+      <!-- Section header / Search Info -->
+      <h2 
+        id="search-results-heading" 
+        class="font-display text-xl font-bold text-white mb-8 hidden animate-fade-in"
+      >
+        Search Results
+      </h2>
+
+      <!-- Card grid wrapper -->
+      <div 
+        id="videos-main-grid" 
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 min-h-[300px]"
+      >
+        <!-- Dynamic Cards are injected here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="mt-20 border-t border-white/10 bg-black/40 backdrop-blur-md py-12 text-slate-500 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- Site Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5">
+              <div class="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-3-6-3v6z"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="font-display font-bold text-base text-white tracking-tight">PixelMotion</span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            A royalty-free community sharing atmospheric and high-resolution creative loops, drone footage, and background overlays uploaded via YouTube embeds.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div>
+          <h4 class="font-display font-semibold text-white uppercase tracking-wider text-xs mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400 font-medium">
+            <li><a href="/about.html" class="hover:text-indigo-400 transition">About Us</a></li>
+            <li><a href="/contact.html" class="hover:text-indigo-400 transition">Get In Touch</a></li>
+            <li><a href="/admin/dashboard.html" class="hover:text-indigo-400 transition">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <!-- Policy Column -->
+        <div>
+          <h4 class="font-display font-semibold text-white uppercase tracking-wider text-xs mb-4">Legal Rules</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400 font-medium">
+            <li><a href="/privacy.html" class="hover:text-indigo-400 transition">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="hover:text-indigo-400 transition">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Community Column -->
+        <div>
+          <h4 class="font-display font-semibold text-white uppercase tracking-wider text-xs mb-4">Pexels & Pixabay Inspired</h4>
+          <p class="text-xs leading-relaxed text-slate-400">
+            All videos are loaded safely via YouTube APIs. High-res previews operate instantly on hover. We never save actual binary video files.
+          </p>
+        </div>
+      </div>
+
+      <!-- Copyright Row -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-500">
+        <p>&copy; <span id="copyright-year">2026</span> PixelMotion-Stock-Videos. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-white transition">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Modules -->
+  <script type="module" src="/js/utils.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/app.js"></script>
+
+  <script>
+    // Initialize Lucide icons on DOM render
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+    // Re-create icons when database updates or theme changes
+    window.addEventListener('theme_changed', () => {
+      setTimeout(() => lucide.createIcons(), 50);
+    });
+  </script>
+</body>
+</html>

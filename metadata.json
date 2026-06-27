@@ -1,0 +1,8 @@
+{
+  "name": "Remix: PixelMotion-Stock-Videos",
+  "description": "A professional, minimalist, and modern free stock video website inspired by Pexels and Pixabay with beautiful glassmorphism and Apple-inspired design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
